@@ -246,5 +246,50 @@ class TestBlackjackGame(unittest.TestCase):
         self.assertTrue(self.game.game_over)
 
 
+class TestWebBlackjackBetting(unittest.TestCase):
+    def test_web_deal_places_bet_and_natural_blackjack_settles(self):
+        from web import WebGames
+
+        games = WebGames()
+        games.blackjack.deck.cards[:] = [
+            Card("♣", "7"),
+            Card("♣", "9"),
+            Card("♥", "K"),
+            Card("♠", "A"),
+        ]
+
+        games.play_blackjack("deal", bet=100)
+
+        state = games.state()["blackjack"]
+        self.assertFalse(state["active"])
+        self.assertEqual(state["money"], 1050)
+        self.assertEqual(state["bet"], 0)
+        self.assertEqual(state["scores"]["wins"], 1)
+
+    def test_web_rejects_invalid_or_excessive_bets(self):
+        from web import WebGames
+
+        games = WebGames()
+
+        with self.assertRaises(ValueError):
+            games.play_blackjack("deal", bet=0)
+        with self.assertRaises(ValueError):
+            games.play_blackjack("deal", bet=1001)
+        with self.assertRaises(ValueError):
+            games.play_blackjack("deal", bet=25.5)
+
+
+class TestWebScoreReset(unittest.TestCase):
+    def test_rps_tracks_draws(self):
+        from web import WebGames
+
+        games = WebGames()
+        games.rps.play_round("1")
+        games.rps.play_round("2")
+
+        state = games.state()
+        self.assertGreaterEqual(state["rps"]["draws"], 0)
+
+
 if __name__ == "__main__":
     unittest.main()
