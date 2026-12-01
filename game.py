@@ -196,6 +196,12 @@ class BlackjackGame(GameInterface):
             self._dealer.hand.score
         )
 
+        logger.info(
+            "Initial cards dealt. Player score: %s, dealer score: %s",
+            self._player.hand.score,
+            self._dealer.hand.score
+        )
+
         if not silent:
             print("\nВаші карти:")
             print(self._player.hand.show_cards())
