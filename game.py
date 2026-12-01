@@ -181,7 +181,7 @@ class BlackjackGame(GameInterface):
     # ------------------------------------------------------
     # Початкова роздача
     # ------------------------------------------------------
-    def deal_initial_cards(self):
+    def deal_initial_cards(self, silent=False):
         # Гравцю 2 карти
         self._player.hand.add_card(self._deck.draw_card())
         self._player.hand.add_card(self._deck.draw_card())
@@ -196,12 +196,19 @@ class BlackjackGame(GameInterface):
             self._dealer.hand.score
         )
 
-        print("\nВаші карти:")
-        print(self._player.hand.show_cards())
-        print(f"Ваш рахунок: {self._player.hand.score}")
+        logger.info(
+            "Initial cards dealt. Player score: %s, dealer score: %s",
+            self._player.hand.score,
+            self._dealer.hand.score
+        )
 
-        print("\nКарти дилера:")
-        print(self._dealer.hand.show_cards(hide_first=True))
+        if not silent:
+            print("\nВаші карти:")
+            print(self._player.hand.show_cards())
+            print(f"Ваш рахунок: {self._player.hand.score}")
+
+            print("\nКарти дилера:")
+            print(self._dealer.hand.show_cards(hide_first=True))
 
     # ------------------------------------------------------
     # Хід гравця

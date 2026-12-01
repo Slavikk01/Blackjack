@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="uk">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Ігрова кімната</title>
+    <link rel="stylesheet" href="/style.css">
+    <script src="/app.js" defer></script>
+</head>
+<body>
+    <main>
+        <header>
+            <h1>Ігрова кімната</h1>
+            <nav aria-label="Вибір гри">
+                <button type="button" data-game="blackjack" aria-pressed="true">Blackjack</button>
+                <button type="button" data-game="rps" aria-pressed="false">Камінь, ножиці, папір</button>
+            </nav>
+        </header>
+        <div class="connection">
+            <p id="error" role="alert" hidden></p>
+            <button type="button" id="retry" hidden>Оновити стан</button>
+        </div>
+        <section id="blackjack" aria-labelledby="blackjack-title">
+            <div class="section-heading">
+                <h2 id="blackjack-title">Blackjack</h2>
+                <span id="round"></span>
+            </div>
+            <p>Наберіть якомога ближче до 21, не перевищуючи це число.</p>
+            <dl class="match-score blackjack-score" aria-label="Підсумок раундів">
+                <div><dt>Перемоги</dt><dd id="blackjack-wins">—</dd></div>
+                <div><dt>Нічиї</dt><dd id="blackjack-draws">—</dd></div>
+                <div><dt>Поразки</dt><dd id="blackjack-losses">—</dd></div>
+            </dl>
+            <dl class="bankroll" aria-label="Грошовий стан">
+                <div><dt>Баланс</dt><dd id="blackjack-money">—</dd></div>
+                <div><dt>Ставка</dt><dd id="blackjack-bet">—</dd></div>
+            </dl>
+            <div class="bet-controls">
+                <label for="bet">Сума ставки</label>
+                <input id="bet" type="number" min="1" step="1" value="100" inputmode="numeric">
+            </div>
+            <div class="table">
+                <div>
+                    <h3>Дилер <span id="dealer-score" class="score"></span></h3>
+                    <ul id="dealer-cards" class="cards" aria-label="Карти дилера"></ul>
+                </div>
+                <div>
+                    <h3>Ви <span id="player-score" class="score"></span></h3>
+                    <ul id="player-cards" class="cards" aria-label="Ваші карти"></ul>
+                </div>
+            </div>
+            <p id="blackjack-result" class="result" role="status">Завантаження…</p>
+            <div class="actions">
+                <button type="button" data-action="deal" class="primary" disabled>Роздати карти</button>
+                <button type="button" data-action="hit" disabled>Взяти карту</button>
+                <button type="button" data-action="stand" disabled>Зупинитися</button>
+            </div>
+        </section>
+        <section id="rps" aria-labelledby="rps-title" hidden>
+            <h2 id="rps-title">Камінь, ножиці, папір</h2>
+            <dl class="match-score rps-score">
+                <div><dt>Ви</dt><dd id="rps-player">—</dd></div>
+                <div><dt>Нічиї</dt><dd id="rps-draws">—</dd></div>
+                <div><dt>Комп’ютер</dt><dd id="rps-computer">—</dd></div>
+            </dl>
+            <p id="rps-result" class="result" role="status">Завантаження…</p>
+            <div class="actions">
+                <button type="button" data-action="1" disabled>Камінь</button>
+                <button type="button" data-action="2" disabled>Ножиці</button>
+                <button type="button" data-action="3" disabled>Папір</button>
+            </div>
+        </section>
+    </main>
+</body>
+</html>
